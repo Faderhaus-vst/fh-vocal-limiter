@@ -1,4 +1,4 @@
-// Kopie aus FH Kit (kit/PbPresets.cpp, Stand f8255f6). Nicht hier ändern: im Kit ändern und neu kopieren.
+// Kopie aus FH Kit (kit/PbPresets.cpp, Stand a45f0e0). Nicht hier ändern: im Kit ändern und neu kopieren.
 #include "PbPresets.h"
 #include "PbI18n.h"
 
@@ -211,12 +211,33 @@ namespace pb
 
     File PresetManager::getUserFolder() const
     {
-        // Dokumente\Faderhaus\Presets\<Plugin>; eigene Presets aus dem alten Ordner ziehen einmal um
-        const auto docs = File::getSpecialLocation (File::userDocumentsDirectory);
-        const auto folder = docs.getChildFile ("Faderhaus").getChildFile ("Presets").getChildFile (File::createLegalFileName (pluginName));
-        const auto old = docs.getChildFile ("Patchbay").getChildFile ("Presets").getChildFile (File::createLegalFileName (pluginName));
-        if (! folder.isDirectory() && old.isDirectory() && folder.getParentDirectory().createDirectory())
-            old.copyDirectoryTo (folder);
+        return getUserFolder (File::getSpecialLocation (File::userDocumentsDirectory), pluginName);
+    }
+
+    File PresetManager::getUserFolder (const File& docs, const String& plugin)
+    {
+        // Dokumente\Faderhaus\Presets\<Plugin>; eigene Presets aus dem alten Ordner ziehen einmal um.
+        // Die Plugins hießen dort noch "PB X" statt "FH X", darum zuerst den alten Namen prüfen.
+        const auto folder = docs.getChildFile ("Faderhaus").getChildFile ("Presets").getChildFile (File::createLegalFileName (plugin));
+        if (folder.isDirectory())
+            return folder;
+
+        const auto oldPresets = docs.getChildFile ("Patchbay").getChildFile ("Presets");
+        StringArray oldNames;
+        if (plugin.startsWith ("FH "))
+            oldNames.add ("PB " + plugin.substring (3));
+        oldNames.add (plugin);
+
+        for (const auto& name : oldNames)
+        {
+            const auto old = oldPresets.getChildFile (File::createLegalFileName (name));
+            if (old.isDirectory())
+            {
+                if (folder.getParentDirectory().createDirectory())
+                    old.copyDirectoryTo (folder);
+                break;
+            }
+        }
         return folder;
     }
 

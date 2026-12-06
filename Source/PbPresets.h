@@ -1,4 +1,4 @@
-// Kopie aus FH Kit (kit/PbPresets.h, Stand f8255f6). Nicht hier ändern: im Kit ändern und neu kopieren.
+// Kopie aus FH Kit (kit/PbPresets.h, Stand a45f0e0). Nicht hier ändern: im Kit ändern und neu kopieren.
 #pragma once
 
 // FH Kit: Presets für alle FH-Plugins. Vorbild FH Microwave: eigene, zum Plugin passende Namen, je Kategorie
@@ -86,6 +86,9 @@ namespace pb
         bool deleteUser (const juce::File&);
 
         juce::File getUserFolder() const;
+        /** Ordner für eigene Presets eines Plugins unter <documents>. Liegt dort noch kein Ordner, werden eigene
+            Presets aus dem alten Ordner übernommen (alter Plugin-Name "PB X" oder der jetzige Name). */
+        static juce::File getUserFolder (const juce::File& documents, const juce::String& plugin);
 
         /** Name und Kategorie als Schlüssel (so gespeichert, unabhängig von der Sprache). */
         juce::String getCurrentName() const;
