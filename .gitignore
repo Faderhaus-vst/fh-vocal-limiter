@@ -1,0 +1,5 @@
+build/
+build-test/
+.vs/
+*.user
+VocalLimiter.vst3.zip

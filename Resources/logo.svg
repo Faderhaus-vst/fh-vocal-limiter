@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3242"/>
+      <stop offset="1" stop-color="#101219"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b6ffd0"/>
+      <stop offset="0.25" stop-color="#4cd18a"/>
+      <stop offset="1" stop-color="#1f7a4c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="128" cy="84" r="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4cd18a" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#4cd18a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="9" y="9" width="238" height="238" rx="55" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#glow)"/>
+
+  <!-- abgeschnittene Spitzen (was der Limiter wegnimmt) -->
+  <g fill="#ff5b4f" opacity="0.28">
+    <rect x="82"  y="58" width="9" height="20" rx="2"/>
+    <rect x="96"  y="40" width="9" height="38" rx="2"/>
+    <rect x="110" y="70" width="9" height="8"  rx="2"/>
+    <rect x="138" y="52" width="9" height="26" rx="2"/>
+    <rect x="152" y="32" width="9" height="46" rx="2"/>
+    <rect x="180" y="64" width="9" height="14" rx="2"/>
+  </g>
+
+  <!-- Pegel-Balken, an der Ceiling flach begrenzt -->
+  <g fill="url(#bar)">
+    <rect x="40"  y="150" width="9" height="46" rx="2"/>
+    <rect x="54"  y="126" width="9" height="70" rx="2"/>
+    <rect x="68"  y="98"  width="9" height="98" rx="2"/>
+    <rect x="82"  y="84"  width="9" height="112" rx="2"/>
+    <rect x="96"  y="84"  width="9" height="112" rx="2"/>
+    <rect x="110" y="84"  width="9" height="112" rx="2"/>
+    <rect x="124" y="110" width="9" height="86" rx="2"/>
+    <rect x="138" y="84"  width="9" height="112" rx="2"/>
+    <rect x="152" y="84"  width="9" height="112" rx="2"/>
+    <rect x="166" y="92"  width="9" height="104" rx="2"/>
+    <rect x="180" y="84"  width="9" height="112" rx="2"/>
+    <rect x="194" y="120" width="9" height="76" rx="2"/>
+    <rect x="208" y="146" width="9" height="50" rx="2"/>
+  </g>
+
+  <!-- Ceiling -->
+  <rect x="32" y="77" width="192" height="5" rx="2.5" fill="#4fc3f7"/>
+  <rect x="32" y="74" width="192" height="11" rx="5.5" fill="#4fc3f7" opacity="0.18"/>
+</svg>
